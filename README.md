@@ -1,106 +1,262 @@
-Script Arena 🚀
-Welcome to Script Arena, a full-stack MERN application designed to be the ultimate platform for coders to learn, practice, and compete. It combines a LeetCode-style coding environment with a comprehensive Learning Management System (LMS), all powered by an intelligent AI assistant.
+Script-Arena 🚀
 
-✨ Features
-Interactive Landing Page: A modern, animated landing page with a background video and smooth scrolling.
+An interactive MERN platform where you learn, practice, and compete—combining a LeetCode-style coding arena, a guided Learning-Path LMS, and an integrated AI assistant.
 
-Full Authentication: Secure user registration with email OTP verification and login system.
+Modern UI, secure auth, real-time code execution (Judge0), and Gemini-powered tutoring.
 
-Guest Access: Users can explore the platform's features without creating an account.
+Table of Contents
 
-LeetCode-Style Problems: A dedicated problems page with a two-pane layout, featuring a problem description on one side and an advanced Ace Code Editor on the other.
+Features
 
-Real-Time Code Execution: Integrated with the Judge0 API to compile and run code against test cases in over 15 languages, providing instant feedback.
+Tech Stack
 
-Google Cloud Skills Boost Clone: A complete LMS with structured learning paths, modules, and lessons.
+Architecture
 
-Interactive Quizzes: Each lesson includes a quiz to test comprehension.
+Installation
 
-Coding Assessments: Lessons are linked directly to relevant coding problems.
+Configuration (.env)
 
-AI-Powered Assistant: An integrated AI tutor powered by the Google Gemini API that can:
+Seeding Sample Data
 
-Provide conceptual hints.
+Running the App
 
-Explain and debug user code.
+Usage
 
-Generate new test cases.
+Screenshots
 
-Dynamic Profile Page: A user profile that displays progress and statistics for logged-in users and a simple prompt for guests.
+Examples
 
-🛠️ Tech Stack
-Frontend: React, React Router, Tailwind CSS (via CDN), Ace Editor
+Troubleshooting
 
+Roadmap / Future Work
+
+Contributors
+
+License
+
+Features
+
+Interactive Landing – modern hero section, smooth scrolling.
+
+Auth + OTP – email OTP sign-up, JWT sessions, bcrypt hashing.
+
+Guest Mode – explore without an account.
+
+LeetCode-style Problems – split view (statement + Ace Editor).
+
+Real-time Code Execution – Judge0 API; 15+ languages; instant feedback.
+
+Structured Learning Paths (LMS) – Google Cloud Skills Boost–style tracks with modules & lessons.
+
+Inline Quizzes – check understanding in each lesson.
+
+Linked Coding Assessments – lessons point to relevant problems.
+
+AI Assistant (Gemini) – hints, code explanations, debugging help, and test-case generation.
+
+Profile & Stats – progress, solved count, submissions; heatmap planned.
+
+Tech Stack
+
+Frontend: React, React Router, Tailwind CSS (CDN), Ace Editor
 Backend: Node.js, Express.js
+DB: MongoDB + Mongoose
+Auth: JWT, bcryptjs
+Code Runner: Judge0 API
+AI: Google Gemini API
+Realtime (planned): Socket.io
 
-Database: MongoDB with Mongoose
+Architecture
+script-arena/
+├─ client/                 # React app (Tailwind via CDN, Ace Editor)
+├─ server/                 # Express API, auth, LMS & problems services
+│  ├─ models/              # Mongoose schemas
+│  ├─ routes/              # REST endpoints
+│  ├─ controllers/         # business logic
+│  ├─ seeds/               # initial questions/paths
+│  └─ .env                 # server configuration (see below)
+└─ docs/
+   └─ screenshots/         # images used in README
 
-Authentication: JWT (JSON Web Tokens), bcryptjs
-
-Code Execution: Judge0 API
-
-AI Features: Google Gemini API
-
-Real-Time (Future): Socket.io
-
-🏁 Getting Started
-Follow these instructions to get a local copy of the project up and running.
-
+Installation
 Prerequisites
-Node.js and npm installed
 
-MongoDB installed locally or a MongoDB Atlas account
+Node.js (LTS) & npm
 
-Credentials for Judge0 API and Google Gemini API
+MongoDB (local) or MongoDB Atlas connection string
 
-1. Clone the Repository
+Credentials/keys for Judge0 and Google Gemini
+
+1) Clone
 git clone https://github.com/your-username/script-arena.git
 cd script-arena
 
-2. Backend Setup
-Navigate to the server directory and install the dependencies.
-
+2) Backend
 cd server
 npm install
+# create .env (see next section)
 
-Create a .env file in the /server directory and add your credentials (see the .env section below).
-
-3. Frontend Setup
-Navigate to the client directory and install the dependencies.
-
+3) Frontend
 cd ../client
 npm install
 
-4. Database Seeding
-To populate your database with the initial set of coding questions, run the seed script from the /server directory. Make sure your backend server is not running when you do this.
+Configuration (.env)
 
-# From the /server directory
-npm run seed
-
-5. Run the Application
-You will need two terminals open.
-
-In the first terminal (from /server):
-
-npm run dev
-
-In the second terminal (from /client):
-
-npm start
-
-The application should now be running at http://localhost:3000.
-
-🔑 Environment Variables
-Create a .env file in the /server directory and add the following variables:
+Create server/.env:
 
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_jwt_secret
+
+# Email (for OTP)
 EMAIL_HOST=your_smtp_host
 EMAIL_PORT=587
 EMAIL_USER=your_smtp_user
 EMAIL_PASS=your_smtp_password
+
+# Judge0 (RapidAPI)
 JUDGE0_API_URL="https://judge0-ce.p.rapidapi.com"
 X_RAPIDAPI_KEY="your_rapidapi_key"
 X_RAPIDAPI_HOST="judge0-ce.p.rapidapi.com"
+
+# Google Gemini
 GEMINI_API_KEY="your_gemini_api_key"
+
+
+Security: Never commit .env. Use environment secrets in CI/CD.
+
+Seeding Sample Data
+
+Populate the DB with initial coding questions (ensure the backend is not running):
+
+# from /server
+npm run seed
+
+Running the App
+
+Use two terminals:
+
+Terminal A (backend):
+
+cd server
+npm run dev
+
+
+Terminal B (frontend):
+
+cd client
+npm start
+
+
+App runs at http://localhost:3000.
+
+Usage
+
+Problems: Choose a problem → pick a language → write code in Ace Editor → Run & Submit (executes via Judge0).
+
+Learning Paths: Enroll in a path → complete lessons & quizzes → attempt linked assessments.
+
+AI Assistant: Ask for hints, explanations, debugging, or additional test cases.
+
+Profile: Track solved count, attempts, and path progress.
+
+Screenshots
+
+To make screenshots display on GitHub, put the PNG files below into docs/screenshots/ and keep the same filenames, or update the paths in this table.
+
+Landing Page	Why Script Arena?
+<img src="docs/screenshots/Screenshot (11).png" width="600" />	<img src="docs/screenshots/Screenshot (12).png" width="600" />
+Dashboard	Profile Page
+<img src="docs/screenshots/Screenshot (13).png" width="600" />	<img src="docs/screenshots/Screenshot (14).png" width="600" />
+Problems (Two Sum)	Problems (Valid Parentheses)
+<img src="docs/screenshots/Screenshot (15).png" width="600" />	<img src="docs/screenshots/Screenshot (16).png" width="600" />
+Learning Paths	(Optional) README Preview
+<img src="docs/screenshots/Screenshot (17).png" width="600" />	<img src="docs/screenshots/Screenshot (18).png" width="600" />
+Quick copy helper
+
+Create the folder and place your images:
+
+mkdir -p docs/screenshots
+# then copy your PNGs into docs/screenshots/ with these exact names:
+# Screenshot (11).png ... Screenshot (18).png
+
+
+If you prefer simpler names, rename and update the src paths accordingly.
+
+Examples
+Example: Two Sum (JS)
+function twoSum(nums, target) {
+  const map = new Map(); // value -> index
+  for (let i = 0; i < nums.length; i++) {
+    const need = target - nums[i];
+    if (map.has(need)) return [map.get(need), i];
+    map.set(nums[i], i);
+  }
+  return [];
+}
+
+Example: Valid Parentheses (JS)
+function isValid(s) {
+  const pairs = {')':'(', ']':'[', '}':'{'};
+  const st = [];
+  for (const ch of s) {
+    if (ch in pairs) {
+      if (st.pop() !== pairs[ch]) return false;
+    } else {
+      st.push(ch);
+    }
+  }
+  return st.length === 0;
+}
+
+Troubleshooting
+
+Screenshots not visible on GitHub
+Ensure images are committed to the repo and the README paths point to those files (e.g., docs/screenshots/...). Absolute local paths (like C:\... or /mnt/data/...) will never render on GitHub.
+
+Judge0 errors / 429
+Check X_RAPIDAPI_KEY, confirm quota, and ensure JUDGE0_API_URL matches the correct CE endpoint.
+
+MongoDB connection failed
+Verify MONGO_URI and IP allowlist (Atlas) or that local MongoDB is running.
+
+OTP not received
+Confirm SMTP creds; try a provider-specific app password; check spam.
+
+Invalid JWT / 401
+Make sure client uses the latest token and that JWT_SECRET is identical across environments.
+
+Roadmap / Future Work
+
+Contests with real-time leaderboards (Socket.io).
+
+GitHub-style activity heatmap on Profile.
+
+Persist and visualize detailed learning progress.
+
+Expand LMS with more paths and video content.
+
+Contributors
+
+Your Name (@your-username) – creator & maintainer
+(Feel free to open PRs—issues are welcome!)
+
+License
+
+MIT © 2025 Your Name
+
+Notes for this README
+
+The screenshot filenames expected by this README are:
+
+Screenshot (11).png
+Screenshot (12).png
+Screenshot (13).png
+Screenshot (14).png
+Screenshot (15).png
+Screenshot (16).png
+Screenshot (17).png
+Screenshot (18).png  # optional
+
+
+Place them in docs/screenshots/ or change the src paths in the Screenshots table.
