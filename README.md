@@ -1,96 +1,80 @@
-Script-Arena 🚀
+# Script-Arena 🚀
 
-An interactive MERN platform where you learn, practice, and compete—combining a LeetCode-style coding arena, a guided Learning-Path LMS, and an integrated AI assistant.
+An interactive MERN platform where you **learn**, **practice**, and **compete**—combining a LeetCode-style coding arena, a guided Learning-Path LMS, and an integrated AI assistant.
 
-Modern UI, secure auth, real-time code execution (Judge0), and Gemini-powered tutoring.
+> Modern UI, secure auth, real-time code execution (Judge0), and Gemini-powered tutoring.
 
-Table of Contents
+---
 
-Features
+## 📑 Table of Contents
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Architecture](#architecture)
+- [Installation](#installation)
+- [Configuration (env)](#configuration-env)
+- [Seeding Sample Data](#seeding-sample-data)
+- [Running the App](#running-the-app)
+- [Usage](#usage)
+- [Screenshots](#screenshots)
+- [Examples](#examples)
+- [Troubleshooting](#troubleshooting)
+- [Roadmap / Future Work](#roadmap--future-work)
+- [Contributors](#contributors)
+- [License](#license)
 
-Tech Stack
+---
 
-Architecture
+## ✨ Features
+- **Interactive Landing** – modern hero section, smooth scrolling.
+- **Auth + OTP** – email OTP sign-up, JWT sessions, bcrypt hashing.
+- **Guest Mode** – explore without an account.
+- **LeetCode-style Problems** – split view (statement + Ace Editor).
+- **Real-time Code Execution** – Judge0 API; 15+ languages; instant feedback.
+- **Structured Learning Paths (LMS)** – Google Cloud Skills Boost–style tracks with modules & lessons.
+- **Inline Quizzes** – check understanding in each lesson.
+- **Linked Coding Assessments** – lessons point to relevant problems.
+- **AI Assistant (Gemini)** – hints, code explanations, debugging help, and test-case generation.
+- **Profile & Stats** – progress, solved count, submissions; heatmap planned.
 
-Installation
+---
 
-Configuration (.env)
+## 🛠 Tech Stack
+**Frontend:** React, React Router, Tailwind CSS (CDN), Ace Editor  
+**Backend:** Node.js, Express.js  
+**DB:** MongoDB + Mongoose  
+**Auth:** JWT, bcryptjs  
+**Code Runner:** Judge0 API  
+**AI:** Google Gemini API  
+**Realtime (planned):** Socket.io  
 
-Seeding Sample Data
+---
 
-Running the App
-
-Usage
-
-Screenshots
-
-Examples
-
-Troubleshooting
-
-Roadmap / Future Work
-
-Contributors
-
-License
-
-Features
-
-Interactive Landing – modern hero section, smooth scrolling.
-
-Auth + OTP – email OTP sign-up, JWT sessions, bcrypt hashing.
-
-Guest Mode – explore without an account.
-
-LeetCode-style Problems – split view (statement + Ace Editor).
-
-Real-time Code Execution – Judge0 API; 15+ languages; instant feedback.
-
-Structured Learning Paths (LMS) – Google Cloud Skills Boost–style tracks with modules & lessons.
-
-Inline Quizzes – check understanding in each lesson.
-
-Linked Coding Assessments – lessons point to relevant problems.
-
-AI Assistant (Gemini) – hints, code explanations, debugging help, and test-case generation.
-
-Profile & Stats – progress, solved count, submissions; heatmap planned.
-
-Tech Stack
-
-Frontend: React, React Router, Tailwind CSS (CDN), Ace Editor
-Backend: Node.js, Express.js
-DB: MongoDB + Mongoose
-Auth: JWT, bcryptjs
-Code Runner: Judge0 API
-AI: Google Gemini API
-Realtime (planned): Socket.io
-
-Architecture
+## 🏗 Architecture
 script-arena/
-├─ client/                 # React app (Tailwind via CDN, Ace Editor)
-├─ server/                 # Express API, auth, LMS & problems services
-│  ├─ models/              # Mongoose schemas
-│  ├─ routes/              # REST endpoints
-│  ├─ controllers/         # business logic
-│  ├─ seeds/               # initial questions/paths
-│  └─ .env                 # server configuration (see below)
+├─ client/ # React app (Tailwind via CDN, Ace Editor)
+├─ server/ # Express API, auth, LMS & problems services
+│ ├─ models/ # Mongoose schemas
+│ ├─ routes/ # REST endpoints
+│ ├─ controllers/ # business logic
+│ ├─ seeds/ # initial questions/paths
+│ └─ .env # server configuration (see below)
 └─ docs/
-   └─ screenshots/         # images used in README
+└─ screenshots/ # images used in README
 
-Installation
-Prerequisites
 
-Node.js (LTS) & npm
+---
 
-MongoDB (local) or MongoDB Atlas connection string
+## ⚙️ Installation
 
-Credentials/keys for Judge0 and Google Gemini
+### Prerequisites
+- Node.js (LTS) & npm  
+- MongoDB (local) **or** MongoDB Atlas connection string  
+- Credentials/keys for **Judge0** and **Google Gemini**
 
-1) Clone
+### 1) Clone
+```bash
 git clone https://github.com/your-username/script-arena.git
 cd script-arena
-
 2) Backend
 cd server
 npm install
@@ -100,7 +84,7 @@ npm install
 cd ../client
 npm install
 
-Configuration (.env)
+🔑 Configuration (env)
 
 Create server/.env:
 
@@ -125,14 +109,14 @@ GEMINI_API_KEY="your_gemini_api_key"
 
 Security: Never commit .env. Use environment secrets in CI/CD.
 
-Seeding Sample Data
+🌱 Seeding Sample Data
 
 Populate the DB with initial coding questions (ensure the backend is not running):
 
 # from /server
 npm run seed
 
-Running the App
+▶️ Running the App
 
 Use two terminals:
 
@@ -150,7 +134,7 @@ npm start
 
 App runs at http://localhost:3000.
 
-Usage
+📖 Usage
 
 Problems: Choose a problem → pick a language → write code in Ace Editor → Run & Submit (executes via Judge0).
 
@@ -160,30 +144,16 @@ AI Assistant: Ask for hints, explanations, debugging, or additional test cases.
 
 Profile: Track solved count, attempts, and path progress.
 
-Screenshots
-
-To make screenshots display on GitHub, put the PNG files below into docs/screenshots/ and keep the same filenames, or update the paths in this table.
-
+🖼 Screenshots
 Landing Page	Why Script Arena?
 <img src="docs/screenshots/Screenshot (11).png" width="600" />	<img src="docs/screenshots/Screenshot (12).png" width="600" />
 Dashboard	Profile Page
 <img src="docs/screenshots/Screenshot (13).png" width="600" />	<img src="docs/screenshots/Screenshot (14).png" width="600" />
 Problems (Two Sum)	Problems (Valid Parentheses)
 <img src="docs/screenshots/Screenshot (15).png" width="600" />	<img src="docs/screenshots/Screenshot (16).png" width="600" />
-Learning Paths	(Optional) README Preview
+Learning Paths	README Preview
 <img src="docs/screenshots/Screenshot (17).png" width="600" />	<img src="docs/screenshots/Screenshot (18).png" width="600" />
-Quick copy helper
-
-Create the folder and place your images:
-
-mkdir -p docs/screenshots
-# then copy your PNGs into docs/screenshots/ with these exact names:
-# Screenshot (11).png ... Screenshot (18).png
-
-
-If you prefer simpler names, rename and update the src paths accordingly.
-
-Examples
+💻 Examples
 Example: Two Sum (JS)
 function twoSum(nums, target) {
   const map = new Map(); // value -> index
@@ -209,10 +179,10 @@ function isValid(s) {
   return st.length === 0;
 }
 
-Troubleshooting
+🐞 Troubleshooting
 
 Screenshots not visible on GitHub
-Ensure images are committed to the repo and the README paths point to those files (e.g., docs/screenshots/...). Absolute local paths (like C:\... or /mnt/data/...) will never render on GitHub.
+Ensure images are committed to the repo and the README paths point to those files (e.g., docs/screenshots/...).
 
 Judge0 errors / 429
 Check X_RAPIDAPI_KEY, confirm quota, and ensure JUDGE0_API_URL matches the correct CE endpoint.
@@ -226,7 +196,7 @@ Confirm SMTP creds; try a provider-specific app password; check spam.
 Invalid JWT / 401
 Make sure client uses the latest token and that JWT_SECRET is identical across environments.
 
-Roadmap / Future Work
+🚀 Roadmap / Future Work
 
 Contests with real-time leaderboards (Socket.io).
 
@@ -236,27 +206,11 @@ Persist and visualize detailed learning progress.
 
 Expand LMS with more paths and video content.
 
-Contributors
+👨‍💻 Contributors
 
 Your Name (@your-username) – creator & maintainer
 (Feel free to open PRs—issues are welcome!)
 
-License
-
-MIT © 2025 Your Name
-
-Notes for this README
-
-The screenshot filenames expected by this README are:
-
-Screenshot (11).png
-Screenshot (12).png
-Screenshot (13).png
-Screenshot (14).png
-Screenshot (15).png
-Screenshot (16).png
-Screenshot (17).png
-Screenshot (18).png  # optional
-
-
-Place them in docs/screenshots/ or change the src paths in the Screenshots table.
+📜 License
+MIT © 2025 Ambrish Mishra
+github: ambrishmishra847
